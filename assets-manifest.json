@@ -36,7 +36,7 @@
     "path": "assets/images/about-photo.png"
   },
   {
-    "url": "https://cdn.prod.website-files.com/6752b61e92d2860c7ff67420/67b6d7e453ce7e04f5645472_Eden's%20CV%202025.pdf",
+    "url": "https://cdn.prod.website-files.com/6752b61e92d2860c7ff67420/67b6d7e453ce7e04f5645472_Eden%27s%20CV%2025.pdf",
     "path": "assets/files/eden-sun-cv-2025.pdf"
   },
   {
@@ -66,5 +66,57 @@
   {
     "url": "https://cdn.prod.website-files.com/67b55be43b9d538036ce3a7c/67b55be43b9d538036ce3ae2_portfolio%204%20-%20wide.svg",
     "path": "assets/images/portfolio-4-wide-2.svg"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/6752b61e92d2860c7ff67420/675692cbb176f1393f6b37a3_theme%3Ddark%2C%20size%3DS.svg",
+    "path": "assets/webflow-archive/theme-dark-size-s.svg"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/6752b61e92d2860c7ff67420/6756916445642f05e400ce9e_logo-mobile-dark.svg",
+    "path": "assets/webflow-archive/logo-mobile-dark.svg"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/6752b61e92d2860c7ff67420/6756744fa41ef940dcaf8c10_700x490.png",
+    "path": "assets/webflow-archive/700x490.png"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/6752b61e92d2860c7ff67420/6752bec4238728035f641ff0_logo-dark-s.svg",
+    "path": "assets/webflow-archive/logo-dark-s.svg"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/6752b61e92d2860c7ff67420/6752be013fdd738abd1ee382_logo-footer-dark-1.svg",
+    "path": "assets/webflow-archive/logo-footer-dark-1.svg"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/6752b61e92d2860c7ff67420/6752b61e92d2860c7ff674d3_Portfolio%20SEO.jpg",
+    "path": "assets/webflow-archive/portfolio-seo.jpg"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/6752b61e92d2860c7ff67420/6752b61e92d2860c7ff674d5_placeholder%203.svg",
+    "path": "assets/webflow-archive/placeholder-3.svg"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/6752b61e92d2860c7ff67420/6752b61e92d2860c7ff674d4_placeholder%201.svg",
+    "path": "assets/webflow-archive/placeholder-1.svg"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/6752b61e92d2860c7ff67420/6752b61e92d2860c7ff674dc_placeholder%202.svg",
+    "path": "assets/webflow-archive/placeholder-2.svg"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/6752b61e92d2860c7ff67420/6752b61e92d2860c7ff674d2_about-pic.svg",
+    "path": "assets/webflow-archive/about-pic.svg"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/6752b61e92d2860c7ff67420/6752b61e92d2860c7ff674ce_portfolio%205%20-%20wide.svg",
+    "path": "assets/webflow-archive/portfolio-5-wide.svg"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/6752b61e92d2860c7ff67420/6752b61e92d2860c7ff674cd_portfolio%203%20-%20wide.svg",
+    "path": "assets/webflow-archive/portfolio-3-wide.svg"
+  },
+  {
+    "url": "https://cdn.prod.website-files.com/6752b61e92d2860c7ff67420/6752b61e92d2860c7ff674be_portfolio-logo%402x.png",
+    "path": "assets/webflow-archive/portfolio-logo-2x.png"
   }
 ]
