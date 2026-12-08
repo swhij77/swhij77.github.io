@@ -1,0 +1,59 @@
+# 每次推送到 main 時：
+# 1. 依 assets-manifest.json 下載還沒放進 repo 的素材（只在第一次需要）
+# 2. 把下載的素材 commit 回 repo，之後就完全不依賴 Webflow
+# 3. 發布到 GitHub Pages
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download missing assets
+        run: |
+          set -euo pipefail
+          jq -c '.[]' assets-manifest.json | while read -r item; do
+            url=$(echo "$item" | jq -r .url)
+            path=$(echo "$item" | jq -r .path)
+            if [ ! -s "$path" ]; then
+              mkdir -p "$(dirname "$path")"
+              echo "Downloading $path"
+              curl -fsSL --retry 3 -o "$path" "$url"
+            fi
+          done
+          ls -la assets/images assets/files
+
+      - name: Commit downloaded assets
+        run: |
+          if [ -n "$(git status --porcelain assets)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add assets
+            git commit -m "Add site assets downloaded from Webflow"
+            git push
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
