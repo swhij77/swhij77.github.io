@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eden Sun — Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<style>
+
+/* =========================================================
+   基礎 (對應 Webflow normalize + 全站樣式)
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { height: 100%; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: #fff;
+  color: #1a1b1f;
+  font-family: Montserrat, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 28px;
+}
+img { max-width: 100%; vertical-align: middle; display: block; border: 0; }
+h1, h2, h3, h4, h5, h6 { font-weight: 400; }
+h1 { margin: 20px 0 15px; font-size: 44px; line-height: 62px; }
+h2 { margin: 10px 0; font-size: 36px; line-height: 50px; }
+h3 { margin: 10px 0; font-size: 30px; line-height: 46px; }
+p  { margin-top: 0; margin-bottom: 10px; }
+a {
+  color: #1a1b1f;
+  background-color: transparent;
+  text-decoration: underline;
+  transition: opacity .2s;
+  display: block;
+}
+a:hover  { color: #32343a; }
+a:active { color: #43464d; }
+label {
+  display: block;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+/* 共用文字樣式 */
+.container { display: block; width: 100%; max-width: 1140px; margin-left: auto; margin-right: auto; }
+.paragraph-light { opacity: .6; }
+.paragraph-tiny { font-size: 12px; line-height: 20px; }
+.name-text { font-size: 20px; font-weight: 400; line-height: 34px; }
+.heading-jumbo { text-transform: none; margin-top: 10px; margin-bottom: 10px; font-size: 64px; line-height: 80px; }
+
+/* Section：置中的 flex 欄 */
+.section {
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  margin-left: 60px;
+  margin-right: 60px;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+/* =========================================================
+   Navigation
+   ========================================================= */
+.navigation {
+  position: relative;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  height: auto;
+  padding: 24px 150px;
+  background-color: transparent;
+}
+.navigation-items {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  align-items: stretch;
+}
+.logo-link {
+  position: relative;
+  z-index: 1;
+  float: left;
+  text-decoration: none;
+  color: #333;
+}
+.logo-link:hover  { opacity: .8; }
+.logo-link:active { opacity: .7; }
+.navigation-wrap { display: flex; align-items: center; margin-right: -20px; }
+.nav-menu { display: flex; align-items: center; }
+.navigation-item {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 9px 20px;
+  text-align: left;
+  text-decoration: none;
+  color: #1a1b1f;
+  opacity: .6;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+}
+.navigation-item:hover  { opacity: .9; }
+.navigation-item:active { opacity: .8; }
+.navigation-item.is-current { opacity: 1; color: #1a1b1f; font-weight: 600; }
+.navigation-item.is-current:hover  { opacity: .8; color: #32343a; }
+.navigation-item.is-current:active { opacity: .7; color: #32343a; }
+.menu-button {
+  display: none;
+  position: relative;
+  float: right;
+  padding: 0;
+  font-size: 24px;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  min-width: 22px;
+  min-height: 22px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================================
+   Intro
+   ========================================================= */
+/* (intro-wrap 沒有額外樣式，沿用 section / container) */
+
+/* =========================================================
+   作品格線
+   ========================================================= */
+.works-grid {
+  display: grid;
+  grid-template-rows: auto auto;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-auto-columns: 1fr;
+  place-content: stretch;
+  place-items: stretch;
+  gap: 30px;
+  margin-bottom: 80px;
+}
+/* 兩欄排列：每張卡片橫跨兩條格線 */
+.works-grid > :nth-child(1) { grid-area: 1 / 1 / 2 / 3; }
+.works-grid > :nth-child(2) { grid-area: 1 / 3 / 2 / 5; }
+.works-grid > :nth-child(3) { grid-area: 2 / 1 / 3 / 3; }
+.works-grid > :nth-child(4) { grid-area: 2 / 3 / 3 / 5; }
+.works-grid > :nth-child(5) { grid-area: 3 / 1 / 4 / 3; }
+.div-block { display: block; }
+
+.work-image {
+  display: block;
+  height: 460px;
+  margin-bottom: 40px;
+  text-align: center;
+  text-decoration: none;
+  background-color: #f4f4f4;
+  background-position: 0% 50%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.work-image:hover  { opacity: .8; }
+.work-image:active { opacity: .7; }
+.work-image.cc-work-1 { background-image: url("assets/images/hp-audi.png"); }
+.work-image.cc-work-2 { background-image: url("assets/images/hp-hospital.png"); }
+.work-image.cc-work-3 { background-image: url("assets/images/hp-55688-new.png"); }
+.work-image.cc-work-4 { background-image: url("assets/images/hp-holding.png"); }
+.work-image.cc-work   { background-image: url("assets/images/hp-oloo.png"); }
+
+.work-description {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 60px;
+  padding-top: 0;
+}
+.project-name-link {
+  margin-bottom: 5px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 34px;
+  text-decoration: none;
+}
+.project-name-link:hover  { opacity: .8; }
+.project-name-link:active { opacity: .7; }
+
+/* =========================================================
+   作品頁：專案概要
+   ========================================================= */
+.position-name-text {
+  display: block;
+  margin-top: 0;
+  margin-bottom: 10px;
+  align-self: flex-start;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 34px;
+  text-transform: none;
+}
+.paragraph-light.cc-position-name { margin-bottom: 5px; }
+.project-overview-grid {
+  display: grid;
+  grid-template-rows: auto auto;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-auto-columns: 1fr;
+  gap: 100px 50px;
+}
+.ov-title       { grid-area: 1 / 1 / 2 / 4; }
+.ov-goal        { grid-area: 2 / 1 / 3 / 3; }
+.ov-contrib     { grid-area: 2 / 3 / 3 / 5; }
+.ov-takeaways   { grid-area: 3 / 1 / 4 / 5; }
+
+/* 主視覺與內文圖片 */
+.detail-header-image { width: 100%; }
+.detail-image { width: 100%; margin-bottom: 30px; }
+
+/* =========================================================
+   The Challenge
+   ========================================================= */
+.challenge {
+  display: grid;
+  grid-template-columns: .25fr 1fr;
+  grid-template-rows: auto;
+  grid-auto-columns: 1fr;
+  gap: 32px;
+  align-items: center;
+  max-width: none;
+  margin: 20px 60px 0;
+  padding: 0 0 20px;
+}
+.challenge-title { grid-area: 1 / 1 / 2 / 2; align-self: start; }
+.challenge-text  { grid-area: 1 / 2 / 2 / 3; }
+
+/* =========================================================
+   Key Outcome
+   ========================================================= */
+.outcome {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  grid-auto-columns: 1fr;
+  justify-content: center;
+  gap: 0;
+  margin-left: 60px;
+  margin-right: 60px;
+  padding: 0 0 20px;
+  background-color: #f5f7fa;
+}
+.outcome-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 0 20px 12px;
+}
+.outcome-head { grid-row: span 2 / span 2; flex-direction: row; justify-content: space-between; align-items: flex-start; padding: 0; }
+.outcome-wide { grid-column: span 2 / span 2; justify-content: center; padding-bottom: 0; }
+.outcome-cell.is-center { justify-content: center; }
+.features-title { margin-top: 20px; margin-bottom: 8px; font-size: 40px; font-weight: 600; line-height: 48px; }
+.outcome-cell p { text-align: center; }
+
+/* =========================================================
+   下一個作品
+   ========================================================= */
+.next-wrap {
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  align-items: flex-end;
+  margin-right: 60px;
+  font-size: 20px;
+}
+.secondary-button {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  color: #000;
+  background-color: #fff;
+  font-size: 16px;
+  line-height: 20px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.secondary-button:hover { color: #000; opacity: .8; }
+.secondary-button svg { width: 16px; height: 16px; flex: none; }
+
+/* =========================================================
+   Want to work together
+   ========================================================= */
+.email-section { width: 70%; margin-left: auto; margin-right: auto; text-align: center; }
+.email-link {
+  margin-top: 15px;
+  margin-bottom: 15px;
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 88px;
+  text-decoration: none;
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
+.email-link:hover  { opacity: .8; }
+.email-link:active { opacity: .7; }
+
+/* =========================================================
+   作品頁的響應式
+   ========================================================= */
+@media screen and (max-width: 991px) {
+  .project-overview-grid {
+    width: 70%;
+    margin-left: auto;
+    margin-right: auto;
+    row-gap: 50px;
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .ov-title     { grid-area: 1 / 1 / 2 / 2; }
+  .ov-goal      { grid-area: 2 / 1 / 3 / 2; }
+  .ov-contrib   { grid-area: 3 / 1 / 4 / 2; }
+  .ov-takeaways { grid-area: 4 / 1 / 5 / 2; }
+  .position-name-text { align-self: auto; }
+  .email-section { margin-bottom: 160px; }
+  .email-link { font-size: 36px; line-height: 54px; }
+  .outcome { grid-template-columns: 1fr 1fr; }
+  .outcome-head { grid-row: auto; grid-column: span 2 / span 2; justify-content: center; }
+}
+@media screen and (max-width: 767px) {
+  .project-overview-grid { width: 80%; max-width: 470px; margin-top: 90px; margin-bottom: 95px; }
+  .detail-image { margin-bottom: 15px; }
+  .email-section { width: 80%; max-width: 470px; margin-top: 120px; margin-bottom: 120px; }
+  .email-link { font-size: 36px; line-height: 54px; }
+  .challenge { grid-template-columns: 1fr; margin-left: 15px; margin-right: 15px; gap: 12px; }
+  .challenge-title, .challenge-text { grid-area: auto; }
+  .outcome { margin-left: 15px; margin-right: 15px; }
+  .next-wrap { margin-right: 15px; }
+}
+@media screen and (max-width: 479px) {
+  .project-overview-grid { width: 100%; max-width: none; }
+  .email-section { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: none; }
+  .email-link { font-size: 30px; line-height: 46px; }
+  .outcome { grid-template-columns: 1fr; }
+  .outcome-head, .outcome-wide { grid-column: auto; }
+}
+/* =========================================================
+   About：自我介紹
+   ========================================================= */
+.label {
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.label.cc-about-light { opacity: .6; }
+.about-intro-grid {
+  display: grid;
+  grid-template-columns: 2.5fr 2fr;
+  grid-template-rows: auto;
+  grid-auto-columns: 1fr;
+  gap: 30px 80px;
+  place-items: center start;
+}
+.about-head-text-wrap { grid-area: 1 / 1 / 2 / 2; align-self: start; }
+.about-photo { grid-area: 1 / 2 / 2 / 3; justify-self: start; }
+.hi-there-heading { margin-top: 10px; margin-bottom: 20px; }
+
+/* =========================================================
+   Professional Experience
+   ========================================================= */
+.exp-heading { display: flex; align-items: baseline; padding-left: 0; }
+.exp-list { margin: 0; padding: 0; list-style: none; }
+.featured-item-wrap { margin-bottom: 20px; }
+.exp-item {
+  display: grid;
+  grid-template-columns: 368px minmax(0, 1fr);
+  align-items: baseline;
+}
+.exp-item p { margin-bottom: 10px; }
+.speaking-text { display: block; width: 360px; margin-right: 8px; font-weight: 400; }
+.list-item { margin-bottom: 8px; color: #1a1b1f; font-size: 14px; }
+ul.list-item { margin-top: 20px; padding-left: 40px; }
+ul.list-item li { margin-bottom: 10px; }
+
+/* =========================================================
+   Education / Skill / Certificate
+   ========================================================= */
+.quick-stack {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto;
+  grid-auto-columns: 1fr;
+  gap: 20px;
+  justify-content: center;
+  padding: 20px 0;
+}
+.text-block { display: block; margin-bottom: 10px; }
+.text-block ul { margin: 20px 0; padding-left: 40px; list-style-type: disc; }
+
+/* =========================================================
+   About 的響應式
+   ========================================================= */
+@media screen and (max-width: 991px) {
+  .about-intro-grid { row-gap: 50px; grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .about-head-text-wrap { width: 80%; margin-left: auto; margin-right: auto; }
+  .about-photo { grid-area: 2 / 1 / 3 / 2; }
+}
+@media screen and (max-width: 767px) {
+  .about-head-text-wrap { width: 70%; max-width: 470px; }
+  .about-photo { justify-self: center; }
+  .exp-heading { justify-content: center; }
+  .exp-item { grid-template-columns: 1fr; text-align: left; }
+  .speaking-text { width: auto; }
+  ul.list-item { margin-top: 8px; padding-left: 20px; }
+  .quick-stack { grid-template-columns: 1fr; text-align: left; }
+}
+@media screen and (max-width: 479px) {
+  .about-head-text-wrap { width: 100%; max-width: none; }
+}
+/* =========================================================
+   Contact
+   ========================================================= */
+.section.cc-contact { padding-left: 80px; padding-right: 80px; background-color: #f4f4f4; }
+.contact-headline { width: 70%; margin-bottom: 40px; }
+.contact-form-wrap { width: 70%; }
+.contact-form-grid {
+  display: grid;
+  grid-template-rows: auto auto;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-columns: 1fr;
+  column-gap: 30px;
+  row-gap: 10px;
+}
+.field-name    { grid-area: 1 / 1 / 2 / 2; }
+.field-email   { grid-area: 1 / 2 / 2 / 3; }
+.field-message { grid-area: 2 / 1 / 3 / 3; }
+.text-field {
+  display: block;
+  width: 100%;
+  height: 38px;
+  margin-bottom: 18px;
+  padding: 21px 20px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 26px;
+  color: #333;
+  vertical-align: middle;
+  background-color: #fff;
+  border: 1px solid #e4e4e4;
+  border-radius: 0;
+  transition: border-color .4s;
+}
+.text-field:hover { border-color: #e3e6eb; }
+.text-field:active, .text-field:focus { border-color: #43464d; outline: 0; }
+.text-field::placeholder { color: #32343a66; }
+.text-field.cc-textarea { height: 200px; padding-top: 12px; resize: vertical; overflow: auto; }
+.primary-button {
+  display: inline-block;
+  padding: 12px 25px;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 20px;
+  color: #fff;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  background-color: #1a1b1f;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  -webkit-appearance: button;
+  transition: background-color .4s, opacity .4s, color .4s;
+}
+.primary-button:hover  { color: #fff; background-color: #32343a; }
+.primary-button:active { background-color: #43464d; }
+.status-message {
+  display: none;
+  padding: 9px 30px;
+  color: #fff;
+  text-align: center;
+  font-size: 14px;
+  line-height: 26px;
+  background-color: #202020;
+}
+.status-message.cc-success-message { background-color: #12b878; }
+.status-message.cc-error-message   { background-color: #db4b68; }
+.status-message.is-visible { display: block; }
+
+/* =========================================================
+   Footer
+   ========================================================= */
+.footer-wrap { display: flex; justify-content: space-between; align-items: center; padding: 40px 50px; }
+.webflow-link {
+  display: flex;
+  align-items: center;
+  opacity: .5;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: opacity .4s;
+}
+.webflow-link:hover  { opacity: 1; }
+.webflow-link:active { opacity: .8; }
+.webflow-logo-tiny { margin-top: -2px; margin-right: 8px; }
+.footer-links { display: flex; align-items: center; margin-right: -20px; }
+.footer-item {
+  margin-left: 20px;
+  margin-right: 20px;
+  opacity: .6;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 12px;
+  line-height: 20px;
+  text-decoration: none;
+}
+.footer-item:hover  { opacity: .9; }
+.footer-item:active { opacity: .8; }
+
+/* =========================================================
+   Tablet ≤ 991px
+   ========================================================= */
+@media screen and (max-width: 991px) {
+  .heading-jumbo { font-size: 56px; line-height: 70px; }
+  .navigation { padding: 25px 30px; }
+  .navigation-wrap { margin-right: 0; }
+  .menu-button { display: block; }
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    background-color: #fff;
+  }
+  .navigation.is-open .nav-menu { display: flex; }
+  .navigation-item {
+    display: block;
+    text-align: center;
+    padding: 15px 30px;
+    transition: background-color .4s, opacity .4s, color .4s;
+  }
+  .navigation-item:hover  { background-color: #f7f8f9; }
+  .navigation-item:active { background-color: #eef0f3; }
+
+  .works-grid { display: flex; flex-direction: column; align-items: stretch; }
+  .work-image { margin-bottom: 30px; }
+
+  .section.cc-contact { padding-left: 0; padding-right: 0; }
+  .contact { width: auto; padding: 30px 50px 40px; }
+  .contact-headline, .contact-form-wrap { width: 100%; }
+}
+
+/* =========================================================
+   Mobile landscape ≤ 767px
+   ========================================================= */
+@media screen and (max-width: 767px) {
+  .container { text-align: center; }
+  .heading-jumbo { font-size: 50px; line-height: 64px; }
+  .section { margin-left: 15px; margin-right: 15px; }
+  .section.cc-contact { padding: 15px; }
+  .navigation { padding: 20px 30px; }
+  .project-name-link { font-size: 16px; line-height: 28px; }
+
+  .contact { padding-left: 30px; padding-right: 30px; }
+  .contact-form { display: flex; flex-direction: column; }
+  .contact-form-wrap { text-align: left; }
+  .contact-form-grid { grid-template-columns: 1fr; grid-template-rows: auto auto auto; }
+  .field-name    { grid-area: 1 / 1 / 2 / 2; }
+  .field-email   { grid-area: 2 / 1 / 3 / 2; }
+  .field-message { grid-area: 3 / 1 / 4 / 2; }
+  .text-field.cc-textarea { text-align: left; }
+
+  .footer-wrap { flex-direction: column; text-align: center; }
+  .webflow-link { margin-bottom: 15px; }
+  .footer-links { flex-direction: column; margin-right: 0; }
+  .footer-item { margin: 10px 0; }
+}
+
+/* =========================================================
+   Mobile portrait ≤ 479px
+   ========================================================= */
+@media screen and (max-width: 479px) {
+  .heading-jumbo { font-size: 36px; line-height: 48px; }
+  .navigation { padding-left: 20px; padding-right: 20px; }
+  .menu-button { flex: none; }
+  .contact { padding-left: 15px; padding-right: 15px; }
+  .work-image.cc-work-4 {
+    background-image: url("assets/images/hp-holding-m.png");
+    background-position: 20% 50%;
+    background-size: 600px auto;
+  }
+}
+/* =========================================================
+   範本作品頁（Project 2–5）
+   ========================================================= */
+.project-description-grid {
+  display: grid;
+  grid-template-columns: 1fr 2.5fr;
+  grid-template-rows: auto;
+  grid-auto-columns: 1fr;
+  gap: 30px;
+}
+.desc-role { grid-area: 1 / 1 / 2 / 2; }
+.desc-text { grid-area: 1 / 2 / 2 / 3; }
+.paragraph-tiny.cc-paragraph-tiny-light { opacity: .7; }
+@media screen and (max-width: 991px) {
+  .project-description-grid {
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 50px;
+    text-align: center;
+  }
+  .desc-role { grid-area: 1 / 1 / 2 / 2; }
+  .desc-text { grid-area: 2 / 1 / 3 / 2; }
+}
+@media screen and (max-width: 767px) {
+  .project-description-grid { width: 70%; max-width: 470px; margin-top: 90px; margin-bottom: 85px; }
+}
+@media screen and (max-width: 479px) {
+  .project-description-grid { width: 100%; max-width: none; }
+}
+/* =========================================================
+   單頁切換
+   ========================================================= */
+.page[hidden], .shared-contact[hidden] { display: none !important; }
+.is-static:hover, .is-static:active { opacity: 1; }
+.work-image.is-static { cursor: default; }
+</style>
+</head>
+<body>
+
+<!-- ================= Navigation ================= -->
+<header class="navigation" role="banner">
+  <div class="navigation-items">
+    <a href="#home" class="logo-link" aria-label="home">
+      <img src="assets/images/logo-dark-l.svg" width="66" height="66" alt="Eden Sun logo">
+    </a>
+    <div class="navigation-wrap">
+      <nav class="nav-menu" role="navigation" id="nav-menu">
+        <a href="#home" class="navigation-item" data-nav="home">Home</a>
+        <a href="#about" class="navigation-item" data-nav="about">About</a>
+        <a href="assets/files/eden-sun-cv-2025.pdf" class="navigation-item">Download CV</a>
+      </nav>
+      <button class="menu-button" type="button" aria-label="menu" aria-controls="nav-menu" aria-expanded="false">
+        <img src="assets/images/menu-icon.png" width="22" alt="">
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ======================== 首頁 ======================== -->
+<main class="page" data-page="home">
+<!-- ================= Intro ================= -->
+<div class="section">
+  <div class="container">
+    <div class="intro-wrap">
+      <div class="name-text">Eden Sun</div>
+      <div class="paragraph-light">Product Designer/Project Manager</div>
+      <h1 class="heading-jumbo">Hey there! I have been working as a product designer for the past 8 years. I specialize in digital product design, UX and UI.</h1>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Works ================= -->
+<div class="section">
+  <div class="works-grid">
+    <div class="div-block">
+      <a href="#audi-chatbot" class="work-image cc-work-1" aria-label="Audi Chatbot"></a>
+      <div class="work-description">
+        <a href="#audi-chatbot" class="project-name-link">Audi Chatbot<br></a>
+        <div class="paragraph-light">Chatbot Design / Liff Design</div>
+      </div>
+    </div>
+    <div class="div-block">
+      <a href="#project-2" class="work-image cc-work-2" aria-label="國泰醫院"></a>
+      <div class="work-description">
+        <a href="#project-2" class="project-name-link">國泰醫院</a>
+        <div class="paragraph-light">APP Design / Service Design</div>
+      </div>
+    </div>
+    <div class="div-block">
+      <a href="#project-3" class="work-image cc-work-3" aria-label="台灣大車隊"></a>
+      <div class="work-description">
+        <a href="#project-3" class="project-name-link">台灣大車隊</a>
+        <div class="paragraph-light">APP Design</div>
+      </div>
+    </div>
+    <div class="div-block">
+      <a href="#project-4" class="work-image cc-work-4" aria-label="新光金控官網"></a>
+      <div class="work-description">
+        <a href="#project-4" class="project-name-link">新光金控官網</a>
+        <div class="paragraph-light">RWD Design</div>
+      </div>
+    </div>
+    <div class="div-block">
+      <a href="#project-5" class="work-image cc-work" aria-label="oloo 共享滑板車"></a>
+      <div class="work-description">
+        <a href="#project-5" class="project-name-link">oloo 共享滑板車（中華汽車）</a>
+        <div class="paragraph-light">APP Design / Service Design</div>
+      </div>
+    </div>
+  </div>
+  <!-- 「My experience」區塊在 Webflow 中設為隱藏，故不輸出 -->
+</div>
+</main>
+
+<!-- ======================== About ======================== -->
+<main class="page" data-page="about" hidden>
+<!-- ================= 自我介紹 ================= -->
+<section class="section">
+  <div class="container">
+    <div class="about-intro-grid">
+      <div class="about-head-text-wrap">
+        <div class="label cc-about-light">Hey there!</div>
+        <h2 class="hi-there-heading">I'm Eden Sun 🙌🏼</h2>
+        <p class="paragraph-light">I have been a user experience designer and a project manager for the past 8 years. I have designed and managed digital products on various touch points across multiple industries, including healthcare, transportation, finance, and technology.<br>I enjoy solving complex problems and identifying opportunities where business value and user values overlapped. <br>Strong curiosity and fast learning ability are my best qualities that allow me to adapt fast-paced working environment and obtain rich industry know-how. <br>I wish I could dedicate my experience to creating more products and services that will make a positive impact on people’s life.</p>
+      </div>
+      <img class="about-photo" src="assets/images/about-photo.png" width="400" alt="Eden Sun">
+    </div>
+  </div>
+</section>
+
+<!-- ================= Professional Experience ================= -->
+<div class="section">
+  <div class="container">
+    <div>
+      <h3 class="exp-heading">Professional Experience</h3>
+    </div>
+    <ul class="exp-list">
+      <li class="featured-item-wrap">
+        <div class="exp-item">
+          <p><strong class="speaking-text">Sr. UX Designer | Nanshan Life Insurance</strong><strong class="speaking-text">03/2023 - 03/2024</strong></p>
+          <ul class="list-item">
+            <li>Create Nanshan design system to enable smooth access and collaboration between internal development teams, BU, and external design teams.</li>
+            <li>Standardize Product Canvas, UX metrics, and other experience design-related tools to assist BU in product enhancement and optimizing user experiences.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="featured-item-wrap">
+        <div class="exp-item">
+          <p><strong class="speaking-text">Design Consultant | Freelance<br>02/2022 - Present</strong></p>
+          <ul class="list-item">
+            <li>Taipei Codefest Website Design- Dept. of Information Technology, Taipei City Govn.</li>
+            <li>Aeolus Robotic Research- Aeolus Robotics Taiwan Company Limited</li>
+            <li>Go by Train Travel UX Research Project- Federal Transportation Co., Ltd</li>
+            <li>Precision Medicine Digital Service Workshop- Min-sheng General Hospital</li>
+            <li>JLR Chatbot- Jaguar Land Rover, Taiwan</li>
+          </ul>
+        </div>
+      </li>
+      <li class="featured-item-wrap">
+        <div class="exp-item">
+          <p><strong class="speaking-text">Sr. UX Designer | AJA Creative Co., Ltd.<br>01/2019 - 09/2022</strong></p>
+          <ul class="list-item">
+            <li>Produce wireframe documents including information architecture, low-res UI layouts and user flow</li>
+            <li>Collaborate with researchers to determine research goals and research methods as well as to engage actual research activities including interview, shadowing, usability testing, etc.</li>
+            <li>Conduct research analysis with researchers, designers and clients to draw user insights from research and transform them into design strategies.</li>
+            <li>Conduct workshops among researchers, designers, engineers, business owners and critical stakeholders for collaborative design activities.</li>
+            <li>Project: Taipei Fubon Bank Digital Experience Metrics Research Project, Shin Kong Financial Website re-branding Design, oloo Ridesharing Service App Design- China Motor Corporation, BMW LINE Bot- BMW Taiwan, Audi Chatbot (Line &amp; Messenger) - Audi Taiwan, 55688 Taxi Mobile App (customer end) - Taiwan Taxi</li>
+          </ul>
+        </div>
+      </li>
+      <li class="featured-item-wrap">
+        <div class="exp-item">
+          <p><strong class="speaking-text">Project Manager | AJA Creative Co., Ltd.<br>12/2016 - 01/2019</strong></p>
+          <ul class="list-item">
+            <li>Assist clients in clarifying ambiguous business requirements and transform them into actionable design backlog.</li>
+            <li>Initiate frameworks for complex collaboration among user researcher, UX designer, UI designer, front-end engineer, back-end engineer and business owners by employing Agile and Scrum methodologies including Kanban, Stand-ups, Retros, etc.</li>
+            <li>Engage risk management by constantly monitoring dependencies and making adjustments to the priorities of product backlogs.</li>
+            <li>Project: Taiwan Taxi App, Audi Chatbot, Cathay Hospital App, Richart digital banking App (Reddot: Best Mobile APP, 2017 &amp; 2018), Cathay Bank teller system (Asia Banker: Best Digital Transformation Initiative 2019), KOKO digital banking APP, Cathay Holdings My Rewards credit card loyalty App.</li>
+          </ul>
+        </div>
+      </li>
+      <li class="featured-item-wrap">
+        <div class="exp-item">
+          <p><strong class="speaking-text">Customer Service Engineer | ASUSTeK Computer Inc.<br>02/2015 - 03/2016</strong></p>
+          <ul class="list-item">
+            <li>Implement user testing, both open and in-house, of user interface and conduct research for improvement strategies.</li>
+            <li>Coordinate with research &amp; development team to propose front-end specifications, suggest feature enhancements, and build new features for router user interface based on collected data.</li>
+            <li>Replicate solutions for complex technical issues in the lab, and deliver solutions to globals agents.</li>
+            <li>Collect user feedback to optimize user experience constantly.</li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<!-- ================= Education / Skill / Certificate ================= -->
+<div class="section">
+  <div class="container">
+    <div class="quick-stack">
+      <div class="text-block">
+        <h3>Education</h3>
+        <ul>
+          <li class="list-item">05/2012 - 05/2014<br>University of Texas at Dallas- Bachelors of Management Information System</li>
+          <li class="list-item">08/2010 - 05/2012<br>Brookhaven College- Art and Design</li>
+        </ul>
+      </div>
+      <div class="text-block">
+        <h3>Skill</h3>
+        <ul>
+          <li class="list-item">Digital Product Design</li>
+          <li class="list-item">UX/UI Design</li>
+          <li class="list-item">Prototyping</li>
+          <li class="list-item">User Research</li>
+          <li class="list-item">Usability Testing</li>
+          <li class="list-item">UX Metrics Analysis</li>
+        </ul>
+      </div>
+      <div class="text-block">
+        <h3>Certificate</h3>
+        <ul>
+          <li class="list-item">Professional Scrum Master</li>
+          <li class="list-item">Google Analytics Individual Qualification</li>
+          <li class="list-item">Front-end Engineer Certificate from NTU</li>
+          <li class="list-item">UI/UX Product Design Program Certificate from Alpha Camp</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- ======================== Audi Taiwan Chatbot ======================== -->
+<main class="page" data-page="audi-chatbot" hidden>
+<!-- ================= 專案概要 ================= -->
+<div class="section">
+  <div class="container">
+    <div class="project-overview-grid">
+      <div class="ov-title">
+        <h1 class="heading-jumbo">Audi Taiwan Chatbot</h1>
+        <div class="paragraph-light">2018 ~ 2020 ｜ 16 Design Sprints</div>
+        <div class="paragraph-light">#LINE chatbot design</div>
+      </div>
+      <div class="ov-goal">
+        <div class="position-name-text">Project Goal</div>
+        <div class="paragraph-light cc-position-name">Connecting all of the brand’s service touch points throughLINE OA and providing apersonalized digital servicethrough the entire customerjourneys of car buyers and carownrs.</div>
+      </div>
+      <div class="ov-contrib">
+        <div class="position-name-text">My Contributions</div>
+        <div class="paragraph-light cc-position-name">• Execute stakeholder interview<br>• Plan and execute workshops<br>• Plan and execute in-depth 1-on-1 user interview and usability testing<br>• Plan and optimize the user flow<br>• Assist on conducting service’s training program<br>• Project management</div>
+      </div>
+      <div class="ov-takeaways">
+        <div class="position-name-text">Major Takeaways</div>
+        <div class="paragraph-light cc-position-name">1. Hosting co-creation workshops such as user story mapping, value proposition, etc. with stakeholders is a crucial approach to push the project to be launched smoothly as scheduled.<br>2. Setting the characteristic and personality for Chatbot is the key approach to ensure that the user experiences could fully reflect the brand’s value and positioning.<br>3. Constantly evaluating how the limits of conversational interface might affect users’ experience via usability testing and data analytics. Promptly integrating web interface (LIFF) into LINE OA as it became available and optimizing usability and improving conversion rates.<br>4. Combining the user data to find out user journey breakpoints, continuously optimizing the interface, and enhancing the overall user experience.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 主視覺 ================= -->
+<div class="section">
+  <img src="assets/images/portfolio-4-wide-2.svg" alt="" class="detail-header-image">
+</div>
+
+<!-- ================= The Challenge ================= -->
+<section>
+  <div class="challenge">
+    <h2 class="position-name-text challenge-title">The Challenge</h2>
+    <p class="paragraph-light challenge-text">Vehicle is a high-priced and long-holding term product, and it is often considered as a symbol related to a person’s social status, taste, life style etc. Also, it is with the feature which emotional value of sensitivity is higher than functional value of rationality. Such feature is more prominent among the high-end luxury brands’ consumer market. Therefore, while designing digital user experience, one of the key challenges is how to provide a service at the service level that meets a luxury brand’s impeccable requirements in real life.<br><br>According to the studies, as per Taiwan consumers, the average time period on buying decision of vehicles is 6 months, and the average term to holding the vehicles is 6 years. During the relatively long consumer journey, how to guide the users to cross different stages of consumer journey and different service touch points to achieve 2 major business goals, elevate sales conversion rate and increase customer lifetime value is another significant challenge in terms of design and strategy.</p>
+  </div>
+
+  <!-- ================= Key Outcome ================= -->
+  <div class="outcome">
+    <div class="outcome-cell outcome-head">
+      <h2 class="position-name-text">Key Outcome</h2>
+    </div>
+    <div class="outcome-cell">
+      <h3 class="features-title">No. 1</h3>
+      <p>Among other luxury car brands</p>
+    </div>
+    <div class="outcome-cell">
+      <h3 class="features-title">85 %</h3>
+      <p>Conversion Rate of Car owner’s binding</p>
+    </div>
+    <div class="outcome-cell">
+      <h3 class="features-title">76 %</h3>
+      <p>Conversion Rate of member’s registration</p>
+    </div>
+    <div class="outcome-cell is-center">
+      <h3 class="features-title">84,677</h3>
+      <p>Number of LINE Friends of LINE OA has reached</p>
+    </div>
+    <div class="outcome-cell outcome-wide">
+      <h3 class="features-title">20%</h3>
+      <p>Comparing to same period last year, in the first year of LINE OA’s launching, monthly reservation of vehicle maintenance has been increased up to</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 內文圖片 ================= -->
+<div class="section">
+  <img src="assets/images/audi-1.png" width="800" alt="Audi Taiwan Chatbot screens" class="detail-image">
+  <img src="assets/images/portfolio-1-wide.svg" width="920" alt="" class="detail-image">
+  <img src="assets/images/portfolio-4-wide.svg" width="920" alt="" class="detail-image">
+</div>
+
+<!-- ================= 下一個作品 ================= -->
+<div class="next-wrap">
+  <a href="#project-2" class="secondary-button">Next Project
+    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z" fill="currentColor"/></svg>
+  </a>
+</div>
+
+<!-- ================= Want to work together ================= -->
+<div class="section">
+  <div class="container">
+    <div class="email-section">
+      <h3>Want to work together?</h3>
+      <p>If you like what you see and want to work together, get in touch!</p>
+      <a href="mailto:swhij3025@gmail.com" class="email-link">swhij3025@gmail.com</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- ======================== Project 2 ======================== -->
+<main class="page" data-page="project-2" hidden>
+<div class="section">
+  <div class="container">
+    <div class="project-overview-grid">
+      <div class="ov-title">
+        <h1 class="heading-jumbo">Project 2</h1>
+        <div class="paragraph-light">Web Design</div>
+      </div>
+      <div class="ov-goal">
+        <div class="position-name-text">Project Overview</div>
+        <div class="paragraph-light cc-position-name">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. </div>
+      </div>
+      <div class="ov-contrib">
+        <div class="position-name-text">My Contributions</div>
+        <div class="paragraph-light cc-position-name">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <img src="assets/images/portfolio-4-wide.svg" alt="" class="detail-header-image">
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="project-description-grid">
+      <div class="paragraph-light desc-text">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth. <br><br>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth. <br><br>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. </div>
+      <div class="work-position-wrap desc-role">
+        <div class="position-name-text">Webflow</div>
+        <div class="paragraph-light cc-position-name">Web Designer</div>
+        <div class="paragraph-tiny cc-paragraph-tiny-light">Apr 2015 — Mar 2016</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <img src="assets/images/portfolio-2-wide.svg" width="920" alt="" class="detail-image">
+  <img src="assets/images/portfolio-1-wide.svg" width="920" alt="" class="detail-image">
+  <img src="assets/images/portfolio-4-wide.svg" width="920" alt="" class="detail-image">
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="email-section">
+      <h3>Want to work together?</h3>
+      <p>If you like what you see and want to work together, get in touch!</p>
+      <a href="mailto:jane@portfolio.com" class="email-link">jane@portfolio.com</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- ======================== Project 3 ======================== -->
+<main class="page" data-page="project-3" hidden>
+<div class="section">
+  <div class="container">
+    <div class="project-overview-grid">
+      <div class="ov-title">
+        <h1 class="heading-jumbo">Project 3</h1>
+        <div class="paragraph-light">Web Design</div>
+      </div>
+      <div class="ov-goal">
+        <div class="position-name-text">Project Overview</div>
+        <div class="paragraph-light cc-position-name">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. </div>
+      </div>
+      <div class="ov-contrib">
+        <div class="position-name-text">My Contributions</div>
+        <div class="paragraph-light cc-position-name">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <img src="assets/images/portfolio-4-wide.svg" alt="" class="detail-header-image">
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="project-description-grid">
+      <div class="paragraph-light desc-text">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth. <br><br>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth. <br><br>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. </div>
+      <div class="work-position-wrap desc-role">
+        <div class="position-name-text">Webflow</div>
+        <div class="paragraph-light cc-position-name">Visual Developer</div>
+        <div class="paragraph-tiny cc-paragraph-tiny-light">Jun 2016 — Jul 2017</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <img src="assets/images/portfolio-2-wide.svg" width="920" alt="" class="detail-image">
+  <img src="assets/images/portfolio-1-wide.svg" width="920" alt="" class="detail-image">
+  <img src="assets/images/portfolio-4-wide.svg" width="920" alt="" class="detail-image">
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="email-section">
+      <h3>Want to work together?</h3>
+      <p>If you like what you see and want to work together, get in touch!</p>
+      <a href="mailto:jane@portfolio.com" class="email-link">jane@portfolio.com</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- ======================== Project 4 ======================== -->
+<main class="page" data-page="project-4" hidden>
+<div class="section">
+  <div class="container">
+    <div class="project-overview-grid">
+      <div class="ov-title">
+        <h1 class="heading-jumbo">Project 4</h1>
+        <div class="paragraph-light">Graphic Design</div>
+      </div>
+      <div class="ov-goal">
+        <div class="position-name-text">Project Overview</div>
+        <div class="paragraph-light cc-position-name">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. </div>
+      </div>
+      <div class="ov-contrib">
+        <div class="position-name-text">My Contributions</div>
+        <div class="paragraph-light cc-position-name">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <img src="assets/images/hp-55688.png" alt="" class="detail-header-image">
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="project-description-grid">
+      <div class="paragraph-light desc-text">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth. <br><br>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth. <br><br>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. </div>
+      <div class="work-position-wrap desc-role">
+        <div class="position-name-text">Webflow</div>
+        <div class="paragraph-light cc-position-name">Dictator</div>
+        <div class="paragraph-tiny cc-paragraph-tiny-light">Aug 2017 — forever</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <img src="assets/images/portfolio-2-wide.svg" width="920" alt="" class="detail-image">
+  <img src="assets/images/portfolio-1-wide.svg" width="920" alt="" class="detail-image">
+  <img src="assets/images/portfolio-4-wide.svg" width="920" alt="" class="detail-image">
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="email-section">
+      <h3>Want to work together?</h3>
+      <p>If you like what you see and want to work together, get in touch!</p>
+      <a href="mailto:jane@portfolio.com" class="email-link">jane@portfolio.com</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- ======================== Project 5 ======================== -->
+<main class="page" data-page="project-5" hidden>
+<div class="section">
+  <div class="container">
+    <div class="project-overview-grid">
+      <div class="ov-title">
+        <h1 class="heading-jumbo">Project 5</h1>
+        <div class="paragraph-light">Graphic Design</div>
+      </div>
+      <div class="ov-goal">
+        <div class="position-name-text">Project Overview</div>
+        <div class="paragraph-light cc-position-name">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. </div>
+      </div>
+      <div class="ov-contrib">
+        <div class="position-name-text">My Contributions</div>
+        <div class="paragraph-light cc-position-name">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <img src="assets/images/portfolio-4-wide.svg" alt="" class="detail-header-image">
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="project-description-grid">
+      <div class="paragraph-light desc-text">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth. <br><br>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. A small river named Duden flows by their place and supplies it with the necessary regelialia. It is a paradisematic country, in which roasted parts of sentences fly into your mouth. <br><br>Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts. Separated they live in Bookmarksgrove right at the coast of the Semantics, a large language ocean. </div>
+      <div class="work-position-wrap desc-role">
+        <div class="position-name-text">Webflow</div>
+        <div class="paragraph-light cc-position-name">Dictator</div>
+        <div class="paragraph-tiny cc-paragraph-tiny-light">Aug 2017 — forever</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <img src="assets/images/portfolio-2-wide.svg" width="920" alt="" class="detail-image">
+  <img src="assets/images/portfolio-1-wide.svg" width="920" alt="" class="detail-image">
+  <img src="assets/images/portfolio-4-wide.svg" width="920" alt="" class="detail-image">
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="email-section">
+      <h3>Want to work together?</h3>
+      <p>If you like what you see and want to work together, get in touch!</p>
+      <a href="mailto:jane@portfolio.com" class="email-link">jane@portfolio.com</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<!-- 首頁與 About 共用的聯絡表單 -->
+<div class="shared-contact">
+<!-- ================= Contact ================= -->
+<div class="section cc-contact">
+  <div class="container">
+    <div class="contact">
+      <div class="contact-headline">
+        <h3>Want to get in touch?<br>Drop me a line!</h3>
+      </div>
+      <div class="contact-form-wrap">
+        <form class="contact-form" id="contact-form" name="email-form" novalidate>
+          <div class="contact-form-grid">
+            <div class="field-name">
+              <label for="Name">Name</label>
+              <input class="text-field" maxlength="256" name="Name" placeholder="Enter your name" type="text" id="Name">
+            </div>
+            <div class="field-email">
+              <label for="Email">Email Address</label>
+              <input class="text-field" maxlength="256" name="Email" placeholder="Enter your email" type="email" id="Email" required>
+            </div>
+            <div class="field-message">
+              <label for="Message">Message</label>
+              <textarea class="text-field cc-textarea" id="Message" name="Message" placeholder="Enter your message" maxlength="5000"></textarea>
+            </div>
+          </div>
+          <input type="submit" class="primary-button" value="Submit">
+        </form>
+        <div class="status-message cc-success-message" id="form-done">
+          <div>Thank you! Your submission has been received!</div>
+        </div>
+        <div class="status-message cc-error-message" id="form-fail">
+          <div>Oops! Something went wrong while submitting the form.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ================= Footer ================= -->
+<footer class="footer-wrap">
+  <div>
+    <a href="https://webflow.com/" target="_blank" rel="noopener" class="webflow-link">
+      <img src="assets/images/webflow-w-small-2x.png" width="15" alt="" class="webflow-logo-tiny">
+      <div class="paragraph-tiny">Powered by Webflow</div>
+    </a>
+  </div>
+  <div class="footer-links">
+    <a href="https://www.facebook.com/webflow/" target="_blank" rel="noopener" class="footer-item">Facebook</a>
+    <a href="https://twitter.com/webflow" target="_blank" rel="noopener" class="footer-item">Twitter</a>
+    <a href="https://www.instagram.com/webflowapp/" target="_blank" rel="noopener" class="footer-item">Instagram</a>
+  </div>
+</footer>
+
+<script>
+{
+
+  // 手機版選單開關（取代 Webflow 的 w-nav 行為）
+  const nav = document.querySelector('.navigation');
+  const btn = nav.querySelector('.menu-button');
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', (e) => {
+    if (!nav.contains(e.target)) { nav.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
+  });
+
+  // 表單：Webflow 原本會送到 Webflow 後台；獨立版先在前端顯示成功/失敗訊息
+  // 若要真的收信，可把 form 的 action 換成 Formspree 等服務的網址
+  const form = document.getElementById('contact-form');
+  const done = document.getElementById('form-done');
+  const fail = document.getElementById('form-fail');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = form.querySelector('#Email');
+    if (!email.value || !email.checkValidity()) {
+      fail.classList.add('is-visible');
+      email.focus();
+      return;
+    }
+    fail.classList.remove('is-visible');
+    form.style.display = 'none';
+    done.classList.add('is-visible');
+  });
+
+
+  // 單頁切換：#home / #about / #audi-chatbot
+  const pages = {
+    'home':         { title: 'Eden Sun — Portfolio',        nav: 'home',  contact: true  },
+    'about':        { title: 'About — Eden Sun',            nav: 'about', contact: true  },
+    'audi-chatbot': { title: 'Audi Taiwan Chatbot — Eden Sun', nav: '',  contact: false },
+    'project-2':    { title: 'Project 2 — Eden Sun',        nav: '',  contact: false },
+    'project-3':    { title: 'Project 3 — Eden Sun',        nav: '',  contact: false },
+    'project-4':    { title: 'Project 4 — Eden Sun',        nav: '',  contact: false },
+    'project-5':    { title: 'Project 5 — Eden Sun',        nav: '',  contact: false }
+  };
+  const contactBlock = document.querySelector('.shared-contact');
+  function route() {
+    const key = location.hash.replace('#', '');
+    const name = pages[key] ? key : 'home';
+    document.querySelectorAll('.page').forEach(p => { p.hidden = p.dataset.page !== name; });
+    contactBlock.hidden = !pages[name].contact;
+    document.querySelectorAll('[data-nav]').forEach(a => {
+      const on = a.dataset.nav === pages[name].nav;
+      a.classList.toggle('is-current', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    document.title = pages[name].title;
+    nav.classList.remove('is-open');
+    btn.setAttribute('aria-expanded', 'false');
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+}
+</script>
+</body>
+</html>
