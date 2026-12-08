@@ -29,17 +29,20 @@ jobs:
 
       - name: Download missing assets
         run: |
-          set -euo pipefail
+          set -uo pipefail
           jq -c '.[]' assets-manifest.json | while read -r item; do
             url=$(echo "$item" | jq -r .url)
             path=$(echo "$item" | jq -r .path)
             if [ ! -s "$path" ]; then
               mkdir -p "$(dirname "$path")"
               echo "Downloading $path"
-              curl -fsSL --retry 3 -o "$path" "$url"
+              if ! curl -fsSL --retry 3 -o "$path" "$url"; then
+                echo "::warning::Could not download $path"
+                rm -f "$path"
+              fi
             fi
           done
-          ls -la assets/images assets/files
+          ls -la assets/images assets/files || true
 
       - name: Commit downloaded assets
         run: |
