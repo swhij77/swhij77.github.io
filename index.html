@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eden Sun 孫子彤 — 資深 UX／UI 設計師</title>
   <meta name="description" content="Eden Sun（孫子彤）擅長資訊架構重整、複雜流程設計與 UI 落地。">
+  <link rel="icon" href="assets/images/logo-dark-l.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/images/logo-dark-l.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
@@ -15,7 +17,9 @@
 
   <header class="site-nav">
     <div class="nav-shell">
-      <a class="nav-brand" href="index.html" aria-label="Eden Sun 首頁">ES</a>
+      <a class="nav-brand" href="index.html" aria-label="Eden Sun 首頁">
+        <img src="assets/images/logo-dark-l.svg" alt="" width="32" height="32">
+      </a>
       <nav class="nav-pill" aria-label="主要導覽">
         <a href="#works" aria-current="page">作品</a>
         <a href="#playground">Playground</a>
@@ -34,15 +38,15 @@
   <main id="main">
     <section class="hero">
       <div class="wrap">
-        <p class="identity">Eden Sun 孫子彤 · 資深 UX／UI 設計師</p>
-        <h1>把複雜的產品流程理順，<br>做到<em>乾淨好用</em>的介面。</h1>
-        <p class="hero-lead">擅長資訊架構重整、複雜流程設計與 UI 落地，目前開放遠端全職與專案合作。</p>
+        <p class="identity reveal">Eden Sun 孫子彤 · 資深 UX／UI 設計師</p>
+        <h1 class="reveal">把複雜的產品流程理順，<br>做到<span class="accent">乾淨好用</span>的介面。</h1>
+        <p class="hero-lead reveal">擅長資訊架構重整、複雜流程設計與 UI 落地，目前開放遠端全職與專案合作。</p>
       </div>
     </section>
 
     <section id="works">
       <div class="wrap">
-        <p class="divider">精選專案</p>
+        <p class="divider reveal">精選專案</p>
         <div class="showcase-list">
           <a class="showcase is-audi" href="audi.html">
             <div class="showcase-head">
@@ -51,10 +55,10 @@
                 <h2>結合對話式與 LIFF 體驗，讓車主綁定轉換率達 85%</h2>
                 <p class="showcase-tags">車主綁定 85% · 會員註冊 76% · 保養預約月增最高 20%</p>
               </div>
-              <span class="pill-btn">看完整案例 ›</span>
+              <span class="pill-btn">看完整案例 <span class="btn-arrow" aria-hidden="true">›</span></span>
             </div>
             <div class="showcase-visual">
-              <img src="assets/images/audi-chat-vs-liff.jpg" alt="Audi LINE Chatbot 與 My Audi LIFF 介面並陳">
+              <img src="assets/images/hp-audi.png" alt="Audi My Audi LIFF 與 LINE 車主服務介面">
             </div>
           </a>
 
@@ -89,7 +93,7 @@
       </div>
     </section>
 
-    <section class="play-block" id="playground">
+    <section class="play-block reveal" id="playground">
       <div class="wrap">
         <p class="divider">Playground</p>
         <h2>Coming Soon</h2>
@@ -97,7 +101,7 @@
       </div>
     </section>
 
-    <section class="about-block" id="about">
+    <section class="about-block reveal" id="about">
       <div class="wrap">
         <p class="divider">關於</p>
         <h2>先把流程想清楚，畫面才會乾淨。</h2>

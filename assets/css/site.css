@@ -109,9 +109,17 @@ a {
   height: 46px;
   justify-content: center;
   border-radius: 999px;
-  font-family: var(--serif);
-  font-size: 18px;
-  letter-spacing: -0.03em;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-brand img {
+  width: 30px;
+  height: 30px;
+}
+
+.nav-brand:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px rgba(20, 20, 22, 0.08);
 }
 
 .nav-pill {
@@ -130,12 +138,17 @@ a {
   color: #3f3f46;
   font-size: 14px;
   font-weight: 500;
+  transition: background 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-pill a:hover,
 .nav-pill a[aria-current="page"] {
   background: rgba(20, 20, 22, 0.05);
   color: var(--ink);
+}
+
+.nav-pill a:hover {
+  transform: translateY(-1px);
 }
 
 .mail-cta {
@@ -148,11 +161,13 @@ a {
   background: var(--yellow);
   color: var(--ink);
   box-shadow: 0 8px 20px rgba(245, 197, 24, 0.28);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mail-cta:hover {
   background: var(--yellow-deep);
   color: var(--ink);
+  transform: translateY(-1px);
 }
 
 .mail-cta svg {
@@ -175,10 +190,13 @@ a {
 .case-title,
 .section-title,
 .process-block h2,
-.about-block h2 {
-  font-family: var(--serif);
+.about-block h2,
+.summary-card h3,
+.case-close h2 {
+  font-family: "Noto Serif TC", "Songti TC", serif;
+  font-style: normal;
   font-weight: 400;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 .hero h1 {
@@ -188,10 +206,13 @@ a {
   line-height: 1.22;
 }
 
-.hero h1 em,
-.case-title em,
-.process-block h2 em {
-  font-style: italic;
+.hero h1 .accent {
+  font-family: "Noto Serif TC", "Songti TC", serif;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #1c3d5a;
+  box-shadow: inset 0 -0.18em 0 rgba(245, 197, 24, 0.55);
 }
 
 .hero-lead {
@@ -226,11 +247,23 @@ a {
 }
 
 .showcase {
+  --dim: 0;
+  position: relative;
   overflow: hidden;
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 28px;
   box-shadow: var(--shadow);
+  transform-origin: 50% 0%;
+}
+
+.showcase::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 20, 22, var(--dim));
+  pointer-events: none;
+  border-radius: inherit;
 }
 
 .showcase-head {
@@ -277,13 +310,25 @@ a {
 }
 
 .pill-btn {
+  gap: 6px;
   background: var(--ink);
   color: #fff;
+  transition: background 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .pill-btn:hover {
   background: #000;
   color: #fff;
+}
+
+.btn-arrow {
+  display: inline-block;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pill-btn:hover .btn-arrow,
+.showcase:hover .btn-arrow {
+  transform: translateX(4px);
 }
 
 .soon-pill {
@@ -293,6 +338,7 @@ a {
 
 .showcase-visual {
   min-height: 520px;
+  overflow: hidden;
   background: #eef3f7;
 }
 
@@ -301,6 +347,13 @@ a {
   height: 560px;
   object-fit: cover;
   object-position: center;
+  transform: translate3d(0, 0, 0) scale(1.08);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.showcase:hover .showcase-visual img {
+  transform: translate3d(0, 0, 0) scale(1.12);
 }
 
 .showcase.is-audi .showcase-visual {
@@ -373,11 +426,21 @@ a {
 }
 
 .case-title {
-  max-width: 16em;
+  max-width: none;
   margin: 0 auto;
   text-align: center;
-  font-size: clamp(32px, 5vw, 54px);
-  line-height: 1.22;
+  font-size: clamp(28px, 3.35vw, 40px);
+  line-height: 1.28;
+}
+
+.case-title span {
+  display: block;
+}
+
+@media (min-width: 861px) {
+  .case-title span {
+    white-space: nowrap;
+  }
 }
 
 .overview {
@@ -499,9 +562,65 @@ a {
   border-radius: 28px;
 }
 
+.zoom-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
 .bento-card img {
   width: 100%;
   height: auto;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-card:hover img {
+  transform: scale(1.025);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 140;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background: rgba(12, 12, 14, 0.82);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox img {
+  max-width: min(1180px, 100%);
+  max-height: calc(100vh - 72px);
+  width: auto;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+body.is-lightbox-open {
+  overflow: hidden;
 }
 
 .bento-card figcaption,
@@ -639,7 +758,22 @@ a {
   }
 
   .nav-brand {
-    display: none;
+    width: 40px;
+    height: 40px;
+  }
+
+  .nav-brand img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .mail-cta {
+    width: 40px;
+    height: 40px;
+  }
+
+  .nav-pill {
+    min-height: 40px;
   }
 
   .nav-pill a {
@@ -662,8 +796,52 @@ a {
   }
 }
 
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (min-width: 861px) and (prefers-reduced-motion: no-preference) {
+  .showcase-list {
+    gap: 0;
+    padding-bottom: 18vh;
+  }
+
+  .showcase {
+    position: sticky;
+    top: 92px;
+    margin-bottom: 28px;
+    will-change: transform;
+  }
+
+  .showcase + .showcase {
+    margin-top: 18vh;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .reveal,
+  .showcase,
+  .showcase-visual img,
+  .bento-card img,
+  .nav-pill a,
+  .nav-brand,
+  .mail-cta,
+  .btn-arrow {
+    transition: none;
+    transform: none;
+    opacity: 1;
   }
 }
