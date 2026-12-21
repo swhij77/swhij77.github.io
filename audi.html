@@ -7,208 +7,167 @@
   <meta name="description" content="結合對話式與 LIFF 體驗，打造 Audi LINE 行動助理。車主綁定轉換 85%，保養預約月增最高 20%。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body class="case-page">
+<body>
   <a class="skip-link" href="#main">跳到主要內容</a>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-name">Eden Sun</span>
-        <span class="brand-role">資深 UX／UI 設計師</span>
-      </a>
-      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="開啟選單">
-        <span></span>
-      </button>
-      <nav class="nav" id="site-nav" aria-label="主要導覽">
-        <a href="index.html#works">Works</a>
-        <a href="index.html#about">About</a>
-        <a href="index.html#contact">Contact</a>
+  <header class="site-nav">
+    <div class="nav-shell">
+      <a class="nav-brand" href="index.html" aria-label="Eden Sun 首頁">ES</a>
+      <nav class="nav-pill" aria-label="主要導覽">
+        <a href="index.html#works">作品</a>
+        <a href="index.html#playground">Playground</a>
+        <a href="index.html#about">關於</a>
+        <a href="assets/files/eden-sun-cv-2025.pdf">履歷</a>
       </nav>
+      <a class="mail-cta" href="mailto:swhij3025@gmail.com" aria-label="來信聯絡">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M4.5 7.5 12 13l7.5-5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
     </div>
   </header>
 
-  <nav class="case-subnav" aria-label="案例章節">
-    <div class="wrap case-subnav-inner">
-      <a href="#overview">總覽</a>
-      <a href="#challenge">核心挑戰</a>
-      <a href="#decisions">關鍵決策</a>
-      <a href="#delivery">設計落地</a>
-      <a href="#results">成果</a>
-    </div>
-  </nav>
-
   <main id="main">
-    <header class="case-hero" id="overview">
+    <header class="case-hero">
       <div class="wrap">
-        <a class="back-link" href="index.html#works">← 回到精選案例</a>
-        <p class="kicker">Case Study · Audi Taiwan</p>
-        <h1>結合對話式與 LIFF 體驗，打造 Audi LINE 行動助理——車主綁定轉換 85%、保養預約月增最高 20%</h1>
+        <div class="monogram" aria-hidden="true">AU</div>
+        <h1 class="case-title">結合對話式與 <em>LIFF</em> 體驗，打造 Audi LINE 行動助理——車主綁定轉換 85%、保養預約月增最高 20%</h1>
 
-        <dl class="overview-grid">
-          <div class="overview-item">
-            <dt>問題</dt>
-            <dd>購車決策期平均 6 個月、持有期 6 年，品牌需要在 LINE 上維持豪華車等級的服務品質，同時串起跨階段的預約與車主功能。</dd>
+        <div class="overview">
+          <div>
+            <h2>簡介</h2>
+            <p>購車決策期平均 6 個月、持有期 6 年，品牌需要在 LINE 上維持豪華車等級的服務品質，同時串起跨階段的預約與車主功能。2018–2020 共 16 個 Sprints，我負責流程規劃與優化，透過測試導入 LIFF 突破對話式介面限制。</p>
           </div>
-          <div class="overview-item">
-            <dt>角色與成果</dt>
-            <dd>2018–2020（16 個 Sprints）擔任 PM 與主要 UX 設計師，負責使用流程規劃與優化，並透過測試導入 LIFF 突破對話式介面限制；成果包含會員註冊轉換 76%、車主綁定 85%、LINE 好友 84,677 人（豪華品牌第一）。</dd>
-          </div>
-        </dl>
+          <aside>
+            <div class="meta-group">
+              <p class="meta-label">角色</p>
+              <div class="chip-row"><span class="chip">PM &amp; 主要 UX 設計師</span></div>
+            </div>
+            <div class="meta-group">
+              <p class="meta-label">期間</p>
+              <div class="chip-row"><span class="chip">2018–2020 · 16 Sprints</span></div>
+            </div>
+            <div class="meta-group">
+              <p class="meta-label">類型</p>
+              <div class="chip-row">
+                <span class="chip">LINE OA Chatbot</span>
+                <span class="chip">LIFF Web App</span>
+                <span class="chip">Service Flow</span>
+              </div>
+            </div>
+            <div class="meta-group">
+              <p class="meta-label">核心負責</p>
+              <div class="chip-row">
+                <span class="chip">二手車鑑價</span>
+                <span class="chip">車主忠誠計畫</span>
+                <span class="chip">流程與使用性測試</span>
+              </div>
+            </div>
+          </aside>
+        </div>
 
-        <div class="metrics" aria-label="關鍵成果">
-          <div class="metric-card">
-            <strong>85%</strong>
-            <span>車主綁定轉換率</span>
-          </div>
-          <div class="metric-card">
-            <strong>76%</strong>
-            <span>會員註冊轉換率</span>
-          </div>
-          <div class="metric-card">
-            <strong>+20%</strong>
-            <span>單月預約保養人次最高成長</span>
-          </div>
-          <div class="metric-card">
-            <strong>84,677</strong>
-            <span>LINE 官方帳號好友數（豪華品牌 No.1）</span>
-          </div>
+        <div class="summary-row">
+          <article class="summary-card">
+            <div class="icon-dot yellow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="#141416" stroke-width="1.6"/><path d="M12 8v5" stroke="#141416" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="16" r="0.9" fill="#141416"/></svg>
+            </div>
+            <h3>問題</h3>
+            <ul>
+              <li>購車決策期平均 6 個月、持有期 6 年。</li>
+              <li>品牌要在 LINE 上維持豪華車等級的服務品質。</li>
+              <li>預約與車主功能得跨階段串起來。</li>
+            </ul>
+          </article>
+          <article class="summary-card">
+            <div class="icon-dot blue" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 7h14M5 12h10M5 17h7" stroke="#141416" stroke-width="1.6" stroke-linecap="round"/><path d="M16 15.5 18.5 18 16 20.5" stroke="#141416" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>解法</h3>
+            <ul>
+              <li>用工作坊收斂 6 年旅程與 Product Backlog。</li>
+              <li>對話式介面負責引導與貼標。</li>
+              <li>多步驟輸入與查詢改走 LIFF。</li>
+            </ul>
+          </article>
+          <article class="summary-card">
+            <div class="icon-dot green" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 13.5 9.5 18 19 7" stroke="#141416" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <h3>成果</h3>
+            <ul>
+              <li><strong>85%</strong> 車主綁定轉換 · <strong>76%</strong> 會員註冊轉換</li>
+              <li><strong>+20%</strong> 保養預約月增最高成長</li>
+              <li><strong>84,677</strong> LINE 好友，豪華品牌 No.1</li>
+            </ul>
+          </article>
         </div>
       </div>
     </header>
 
-    <section class="case-section" id="challenge">
-      <div class="wrap">
-        <p class="kicker">核心挑戰</p>
-        <h2>問題、做法與結果</h2>
-        <div class="psr-grid" style="margin-top: 24px;">
-          <article class="psr-card">
-            <h3>問題</h3>
-            <p>豪華車的顧客旅程很長，服務又分散在展間、售服與線上渠道。若只把官網內容搬進 LINE，很難同時顧到互動品質與操作效率。</p>
-          </article>
-          <article class="psr-card">
-            <h3>做法</h3>
-            <p>先用跨部門工作坊收斂 6 年旅程與 Product Backlog，再依任務特性分流：對話式介面負責引導與貼標，LIFF 網頁介面處理多步驟輸入與查詢。</p>
-          </article>
-          <article class="psr-card">
-            <h3>結果</h3>
-            <p>車主綁定轉換 85%、會員註冊轉換 76%，單月預約保養人次最高成長 20%。LINE 官方帳號好友達 84,677 人，為豪華品牌第一。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-section" id="decisions">
-      <div class="wrap">
-        <p class="kicker">關鍵決策</p>
-        <h2>三個把服務做成產品的判斷</h2>
-
-        <div class="decision-list" style="margin-top: 24px;">
-          <article class="decision">
-            <p class="decision-index">Decision 01</p>
-            <h3>用跨部門工作坊收斂 6 年顧客旅程，排出核心 Product Backlog</h3>
-            <p>透過 5 場訪談、3 場工作坊、超過 50 人次參與，將購車前評估到購車後保養的複雜服務聚焦為可迭代的 16 個 Sprints，涵蓋二手車線上鑑價、預約保養與車主忠誠計畫。</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-section" id="delivery">
-      <div class="wrap">
-        <p class="kicker">設計落地</p>
-        <h2>依任務分流，並把體驗交到第一線</h2>
-
-        <div class="decision-list" style="margin-top: 24px;">
-          <aside class="placeholder-block" id="ia-placeholder">
-            <span class="placeholder-label">待補圖</span>
-            <h3>待補圖：Audi 對話式與 LIFF 分流流程圖／資訊架構圖</h3>
-            <p>此區塊預留給後續補上的分流流程與資訊架構圖，用來說明哪些任務留在對話裡、哪些改走 LIFF。</p>
-          </aside>
-
-          <article class="decision">
-            <p class="decision-index">Decision 02</p>
-            <h3>依任務特性分流：對話式介面做互動貼標，LIFF 網頁介面拚操作效率</h3>
-            <p>透過使用性測試與數據觀察，找出純對話介面在多步驟輸入與查詢上的極限，適時導入 LIFF 網頁介面。</p>
-            <figure class="figure">
-              <img src="assets/images/audi-chat-vs-liff.jpg" alt="左側為 LINE Chatbot 對話式介面，右側為 My Audi LIFF 網頁介面" width="2560" height="1440">
-              <figcaption>左：LINE Chatbot 以對話完成車款探索與需求引導。右：My Audi LIFF 以網頁介面處理車主資訊、點數與較長的操作流程。</figcaption>
+    <div class="case-body">
+      <section class="wrap">
+        <p class="divider">設計成果一覽</p>
+        <div class="bento">
+          <figure class="bento-card">
+            <img src="assets/images/audi-chat-vs-liff.jpg" alt="左側為 LINE Chatbot 對話式介面，右側為 My Audi LIFF 網頁介面" width="2560" height="1440">
+            <figcaption>左：LINE Chatbot 用對話完成車款探索與需求引導。右：My Audi LIFF 處理車主資訊、點數與較長的操作流程。</figcaption>
+          </figure>
+          <div class="bento-split">
+            <figure class="bento-card">
+              <img src="assets/images/audi-loyalty-program.jpg" alt="My Audi 車主忠誠計畫的手機與桌面介面" width="2560" height="1440">
+              <figcaption>My Audi 車主忠誠計畫：會員登入、點數與精品兌換，同時支援手機與桌面。</figcaption>
             </figure>
-          </article>
+            <figure class="bento-card">
+              <img src="assets/images/audi-staff-manual.jpg" alt="服務人員手冊中的線上鑑價、調整預約時間與預約賞車修改流程" width="2560" height="1440">
+              <figcaption>服務人員手冊：線上鑑價、調整預約時間、預約賞車修改，讓第一線能穩定執行。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
 
-          <article class="decision">
-            <p class="decision-index">Decision 03</p>
-            <h3>建立豪華品牌調性的 Chatbot 個性，並透過操作手冊確保線下服務一致</h3>
-            <p>共創「Audi 秘書小奧」品牌對話語氣，搭配 My Audi 車主忠誠計畫（上線半年車主會員成長超過一倍），並於上線前撰寫服務人員手冊、協助現場教育訓練。</p>
-            <div class="figure-stack">
-              <figure class="figure">
-                <img src="assets/images/audi-loyalty-program.jpg" alt="My Audi 車主忠誠計畫的手機與桌面介面" width="2560" height="1440">
-                <figcaption>My Audi 車主忠誠計畫：會員登入、點數與精品兌換，同時支援手機與桌面瀏覽。</figcaption>
-              </figure>
-              <figure class="figure">
-                <img src="assets/images/audi-staff-manual.jpg" alt="服務人員手冊中的線上鑑價、調整預約時間與預約賞車修改流程" width="2560" height="1440">
-                <figcaption>服務人員手冊：線上鑑價、調整預約時間、預約賞車修改，讓線上流程能被第一線穩定執行。</figcaption>
-              </figure>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
+      <section class="process wrap">
+        <p class="divider">設計過程與取捨</p>
 
-    <section class="case-section" id="results">
-      <div class="wrap">
-        <p class="kicker">成果</p>
-        <h2>服務上線後，轉換與使用都看得到</h2>
-        <div class="metrics">
-          <div class="metric-card">
-            <strong>85%</strong>
-            <span>車主綁定轉換率</span>
-          </div>
-          <div class="metric-card">
-            <strong>76%</strong>
-            <span>會員註冊轉換率</span>
-          </div>
-          <div class="metric-card">
-            <strong>+20%</strong>
-            <span>單月預約保養人次最高成長</span>
-          </div>
-          <div class="metric-card">
-            <strong>84,677</strong>
-            <span>LINE 官方帳號好友數（豪華品牌 No.1）</span>
-          </div>
-        </div>
-        <div class="result-note" style="margin-top: 16px;">
-          <p>對話式介面負責把人帶進服務，LIFF 負責把多步驟任務做完；忠誠計畫與服務手冊則把線上體驗接到車主回廠與第一線作業。這三層一起，才讓 LINE OA 能撐住豪華品牌需要的服務品質。</p>
-        </div>
-      </div>
-    </section>
+        <article class="process-block">
+          <p class="eyebrow">聚焦範圍</p>
+          <h2>六年旅程什麼都想做，但第一版不能什麼都塞進去。</h2>
+          <p>5 場訪談、3 場工作坊、超過 50 人次跨部門參與，把購車前評估到購車後養車的龐大需求拆開排序，先收斂出車主最有感的二手車鑑價、預約保養與忠誠計畫，分 16 個 Sprints 推進。</p>
+        </article>
 
-    <section class="case-close">
-      <div class="wrap">
-        <div class="panel contact-panel">
-          <div class="contact-copy">
-            <p class="kicker">Next</p>
-            <h2>想看更多流程與介面細節？</h2>
-            <p>國泰綜合醫院與台灣大車隊案例仍在整理。若想先談這個專案的 IA、LIFF 分流或服務流程，歡迎直接來信。</p>
-            <a class="contact-email" href="mailto:swhij3025@gmail.com">swhij3025@gmail.com</a>
-            <div class="contact-links">
-              <a class="btn btn-primary" href="index.html#works">回到作品</a>
-              <a class="btn btn-ghost" href="mailto:swhij3025@gmail.com">來信聯絡</a>
-            </div>
+        <article class="process-block">
+          <p class="eyebrow">關鍵取捨</p>
+          <h2>不是所有流程都適合用聊天解決。</h2>
+          <p>使用性測試跟數據很快告訴我們，純對話介面在互動貼標很有感，但遇到多步驟表單、點數與精品查詢就變得又慢又容易跳出。所以我們把流程切開：互動引導留給 Chatbot，講求操作效率與轉換的會員中心改用 LIFF 網頁介面。</p>
+          <div class="placeholder-card">
+            <p>待補圖：Audi 對話式與 LIFF 分流流程圖／資訊架構圖</p>
+            <p class="note">這個位置留給後續補上的分流流程與資訊架構圖，用來說明哪些任務留在對話裡、哪些改走 LIFF。</p>
           </div>
+        </article>
+
+        <article class="process-block">
+          <p class="eyebrow">品牌與落地</p>
+          <h2>豪華品牌的數位助理，上線後還得靠線下接得住。</h2>
+          <p>跟客戶用遊戲化共創「Audi 秘書小奧」的語氣與個性，讓對話維持品牌質感；上線半年車主會員成長超過一倍。正式推出前也把線上鑑價、預約修改等作業寫成服務人員手冊，到現場帶教育訓練，確保客戶不會遇到線上線下兩套說法。</p>
+        </article>
+      </section>
+
+      <section class="case-close wrap">
+        <h2>想看更多流程與介面細節？</h2>
+        <p>國泰綜合醫院與台灣大車隊案例仍在整理。若想先談這個專案，歡迎直接來信。</p>
+        <div class="close-actions">
+          <a class="pill-btn" href="index.html#works">回到作品</a>
+          <a class="ghost-btn" href="mailto:swhij3025@gmail.com">來信聯絡</a>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <span>Eden Sun 孫子彤 · Audi Taiwan LINE 行動助理</span>
-      <a href="index.html">回首頁</a>
-    </div>
+    <div class="wrap">Eden Sun 孫子彤 · Audi Taiwan LINE 行動助理</div>
   </footer>
-
-  <script src="assets/js/site.js"></script>
 </body>
 </html>

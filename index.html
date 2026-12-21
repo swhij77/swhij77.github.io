@@ -4,147 +4,113 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Eden Sun 孫子彤 — 資深 UX／UI 設計師</title>
-  <meta name="description" content="Eden Sun（孫子彤）是資深 UX／UI 設計師，擅長梳理複雜產品流程與資訊架構，並落實到清晰的 UI 介面與設計系統。">
+  <meta name="description" content="Eden Sun（孫子彤）擅長資訊架構重整、複雜流程設計與 UI 落地。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容</a>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="index.html">
-        <span class="brand-name">Eden Sun</span>
-        <span class="brand-role">資深 UX／UI 設計師</span>
-      </a>
-      <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="開啟選單">
-        <span></span>
-      </button>
-      <nav class="nav" id="site-nav" aria-label="主要導覽">
-        <a href="#works">Works</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+  <header class="site-nav">
+    <div class="nav-shell">
+      <a class="nav-brand" href="index.html" aria-label="Eden Sun 首頁">ES</a>
+      <nav class="nav-pill" aria-label="主要導覽">
+        <a href="#works" aria-current="page">作品</a>
+        <a href="#playground">Playground</a>
+        <a href="#about">關於</a>
+        <a href="assets/files/eden-sun-cv-2025.pdf">履歷</a>
       </nav>
+      <a class="mail-cta" href="mailto:swhij3025@gmail.com" aria-label="來信聯絡">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.7"/>
+          <path d="M4.5 7.5 12 13l7.5-5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
     </div>
   </header>
 
   <main id="main">
     <section class="hero">
       <div class="wrap">
-        <p class="kicker">Portfolio</p>
-        <h1>Eden Sun<span class="hero-name-zh">孫子彤</span></h1>
-        <p class="hero-role">資深 UX／UI 設計師</p>
-        <p class="hero-lead">擅長梳理複雜產品流程與資訊架構（IA），並落實到清晰的 UI 介面與設計系統。目前開放遠端全職與專案合作。</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#works">查看作品</a>
-          <a class="btn btn-ghost" href="mailto:swhij3025@gmail.com">來信聯絡</a>
-        </div>
+        <p class="identity">Eden Sun 孫子彤 · 資深 UX／UI 設計師</p>
+        <h1>把複雜的產品流程理順，<br>做到<em>乾淨好用</em>的介面。</h1>
+        <p class="hero-lead">擅長資訊架構重整、複雜流程設計與 UI 落地，目前開放遠端全職與專案合作。</p>
       </div>
     </section>
 
-    <section class="section" id="works">
+    <section id="works">
       <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="kicker">Selected Work</p>
-            <h2>精選案例</h2>
-            <p class="muted">先從完整案例看流程、決策與成果；其餘案例整理完成後會陸續補上。</p>
-          </div>
-        </div>
-
-        <div class="works-grid">
-          <a class="work-card is-featured" href="audi.html">
-            <div class="work-media">
-              <img src="assets/images/hp-audi.png" alt="Audi Taiwan LINE 行動助理與 My Audi 車主介面">
-            </div>
-            <div class="work-body">
-              <p class="work-meta">UX / UI Design · Service Flow</p>
-              <h3>Audi Taiwan — LINE OA 行動助理</h3>
-              <p class="work-highlight">結合對話式介面與 LIFF，串起購車評估到車主保養的服務旅程。</p>
-              <div class="metric-row">
-                <span class="chip">車主綁定轉換 85%</span>
-                <span class="chip">保養預約月增最高 20%</span>
+        <p class="divider">精選專案</p>
+        <div class="showcase-list">
+          <a class="showcase is-audi" href="audi.html">
+            <div class="showcase-head">
+              <div>
+                <p class="showcase-meta">Audi Taiwan — 2018–2020</p>
+                <h2>結合對話式與 LIFF 體驗，讓車主綁定轉換率達 85%</h2>
+                <p class="showcase-tags">車主綁定 85% · 會員註冊 76% · 保養預約月增最高 20%</p>
               </div>
-              <p class="work-cta">閱讀完整案例 →</p>
+              <span class="pill-btn">看完整案例 ›</span>
+            </div>
+            <div class="showcase-visual">
+              <img src="assets/images/audi-chat-vs-liff.jpg" alt="Audi LINE Chatbot 與 My Audi LIFF 介面並陳">
             </div>
           </a>
 
-          <article class="work-card is-preview">
-            <div class="work-media">
+          <article class="showcase is-cathay">
+            <div class="showcase-head">
+              <div>
+                <p class="showcase-meta">國泰綜合醫院 — App 改版</p>
+                <h2>把 6 步門診查詢收進首頁，設計 15 種以上門診狀態牌卡</h2>
+                <p class="showcase-tags">流程 6 步變 3 步 · 狀態系統設計</p>
+              </div>
+              <span class="soon-pill">整理中</span>
+            </div>
+            <div class="showcase-visual">
               <img src="assets/images/hp-hospital.png" alt="國泰綜合醫院 App 門診與掛號畫面">
-              <span class="badge">案例整理中</span>
-            </div>
-            <div class="work-body">
-              <p class="work-meta">UX / UI Design · App Redesign</p>
-              <h3>國泰綜合醫院 — App 改版</h3>
-              <p class="work-highlight">門診查詢從 6 步簡化為 3 步・15+ 種門診狀態牌卡設計</p>
             </div>
           </article>
 
-          <article class="work-card is-preview">
-            <div class="work-media">
+          <article class="showcase is-taxi">
+            <div class="showcase-head">
+              <div>
+                <p class="showcase-meta">台灣大車隊 55688 — 乘客端 App</p>
+                <h2>重整 300 萬會員叫車首頁的資訊架構與乘車歷程</h2>
+                <p class="showcase-tags">首頁 IA 重整 · 叫車流程優化</p>
+              </div>
+              <span class="soon-pill">整理中</span>
+            </div>
+            <div class="showcase-visual">
               <img src="assets/images/hp-55688-new.png" alt="台灣大車隊 55688 乘客端叫車 App">
-              <span class="badge">案例整理中</span>
-            </div>
-            <div class="work-body">
-              <p class="work-meta">UX / UI Design · IA</p>
-              <h3>台灣大車隊 55688 — 乘客端 App 改版</h3>
-              <p class="work-highlight">300 萬會員叫車 App 首頁資訊架構重整與乘車歷程優化</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="about-strip" id="about">
+    <section class="play-block" id="playground">
       <div class="wrap">
-        <div class="panel">
-          <img class="about-photo" src="assets/images/about-photo.png" alt="Eden Sun 孫子彤">
-          <div class="about-copy">
-            <p class="kicker">About</p>
-            <h2>把複雜服務，整理成走得完的流程</h2>
-            <p>我長期與產品、業務、客服與工程團隊合作，處理醫療、交通與豪華汽車品牌的跨階段服務。工作重點是先把角色、任務與資訊架構釐清，再做成可操作的 UI、對話流程與設計規範。</p>
-            <p>目前開放遠端全職與專案合作，可從流程診斷、IA、介面設計到設計系統協作。</p>
-            <div class="hero-actions">
-              <a class="btn btn-ghost" href="assets/files/eden-sun-cv-2025.pdf">下載履歷 PDF</a>
-            </div>
-          </div>
-        </div>
+        <p class="divider">Playground</p>
+        <h2>Coming Soon</h2>
+        <p>之後會放 TouchDesigner 與其他實驗作品。現在先把產品案例整理完整。</p>
       </div>
     </section>
 
-    <section class="contact-strip" id="contact">
+    <section class="about-block" id="about">
       <div class="wrap">
-        <div class="panel contact-panel">
-          <div class="contact-copy">
-            <p class="kicker">Contact</p>
-            <h2>歡迎來信談合作</h2>
-            <p>遠端全職、產品改版、服務流程或設計系統相關合作，都可以直接寫信。信件會進到我的信箱，無需填寫網站表單。</p>
-            <a class="contact-email" href="mailto:swhij3025@gmail.com">swhij3025@gmail.com</a>
-            <div class="contact-links">
-              <a class="btn btn-primary" href="mailto:swhij3025@gmail.com">開啟郵件</a>
-              <a class="btn btn-ghost" href="assets/files/eden-sun-cv-2025.pdf">下載履歷</a>
-            </div>
-          </div>
-        </div>
+        <p class="divider">關於</p>
+        <h2>先把流程想清楚，畫面才會乾淨。</h2>
+        <p>我長期和產品、業務、客服與工程一起做事，處理醫療、交通與豪華汽車品牌的跨階段服務。工作通常從角色、任務和資訊架構開始，再落到可以操作的 UI、對話流程與設計規範。</p>
+        <p>目前開放遠端全職與專案合作。想聊的話，直接寫信到 <a href="mailto:swhij3025@gmail.com">swhij3025@gmail.com</a>。</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <span>Eden Sun 孫子彤 · UX／UI Design</span>
-      <span>台北 · 遠端合作</span>
-    </div>
+    <div class="wrap">Eden Sun 孫子彤 · 台北 · 遠端合作</div>
   </footer>
 
   <script src="assets/js/site.js"></script>
-  <script>
-    if (location.hash === "#audi-chatbot") {
-      location.replace("audi.html");
-    }
-  </script>
 </body>
 </html>

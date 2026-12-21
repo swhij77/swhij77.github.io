@@ -2,7 +2,7 @@
 
 個人作品集網站，透過 GitHub Pages 發布。
 
-- `index.html`：首頁（精選案例、關於、聯絡）
+- `index.html`：首頁（精選專案、Playground、關於）
 - `audi.html`：Audi Taiwan LINE 行動助理案例
 - `assets/css/site.css`、`assets/js/site.js`：全站樣式與少量互動
 - `assets/images/`：網站圖片
