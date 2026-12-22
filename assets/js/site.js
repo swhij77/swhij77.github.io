@@ -1,92 +1,65 @@
 (function () {
+  // 舊網址相容
   if (location.hash === "#audi-chatbot") {
     location.replace("audi.html");
     return;
   }
 
-  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var desktopStack = window.matchMedia("(min-width: 861px)");
-  var cards = Array.prototype.slice.call(document.querySelectorAll(".showcase"));
-  var visuals = Array.prototype.slice.call(document.querySelectorAll(".showcase-visual"));
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  /* ---------- Scroll: progress bar, sheet parallax, hero tags ---------- */
+
+  var progress = document.querySelector(".progress");
+  var hero = document.querySelector(".hero");
+  var visuals = document.querySelectorAll(".showcase-visual");
   var ticking = false;
 
   function clamp(value, min, max) {
     return Math.min(max, Math.max(min, value));
   }
 
-  function updateScrollEffects() {
+  function update() {
     ticking = false;
-    var canStack = desktopStack.matches && !reduceMotion && cards.length > 1;
     var vh = window.innerHeight;
+    var range = document.documentElement.scrollHeight - vh;
+    progress.style.transform = "scaleX(" + (range > 0 ? clamp(window.scrollY / range, 0, 1) : 0) + ")";
 
-    cards.forEach(function (card, index) {
-      if (!canStack) {
-        card.style.transform = "";
-        card.style.setProperty("--dim", "0");
-        card.style.boxShadow = "";
-        return;
-      }
+    var still = reduceMotion.matches;
+    if (hero) hero.style.setProperty("--scroll", still ? 0 : clamp(window.scrollY, 0, vh));
 
-      var next = cards[index + 1];
-      if (!next) {
-        card.style.transform = "translateZ(0) scale(1)";
-        card.style.setProperty("--dim", "0");
-        return;
-      }
-
-      var nextTop = next.getBoundingClientRect().top;
-      var start = vh * 0.92;
-      var end = 118;
-      var progress = clamp((start - nextTop) / (start - end), 0, 1);
-      var scale = 1 - progress * 0.05;
-      card.style.transform = "translateZ(0) scale(" + scale.toFixed(4) + ")";
-      card.style.setProperty("--dim", (progress * 0.16).toFixed(3));
-      card.style.boxShadow =
-        "0 " +
-        (18 + progress * 22).toFixed(1) +
-        "px " +
-        (50 + progress * 28).toFixed(1) +
-        "px rgba(20, 20, 22, " +
-        (0.05 + progress * 0.08).toFixed(3) +
-        ")";
-    });
-
-    if (reduceMotion) return;
-
+    // 圖片從下方 8% 的位置跟上，紙張貼齊頂端時剛好歸位
     visuals.forEach(function (visual) {
-      var img = visual.querySelector("img");
-      if (!img) return;
-      var rect = visual.getBoundingClientRect();
-      if (rect.bottom < -80 || rect.top > vh + 80) return;
-      var travel = (vh - rect.top) / (vh + rect.height);
-      var shift = (travel - 0.5) * 28;
-      var hovered = visual.closest(".showcase") && visual.closest(".showcase").matches(":hover");
-      var scale = hovered ? 1.12 : 1.08;
-      img.style.transform = "translate3d(0, " + shift.toFixed(2) + "px, 0) scale(" + scale + ")";
+      var top = visual.closest(".showcase").getBoundingClientRect().top;
+      visual.style.transform = still ? "" : "translateY(" + (clamp(top / vh, 0, 1) * 8).toFixed(2) + "%)";
     });
   }
 
-  function requestTick() {
+  function requestUpdate() {
     if (ticking) return;
     ticking = true;
-    window.requestAnimationFrame(updateScrollEffects);
+    requestAnimationFrame(update);
   }
 
-  window.addEventListener("scroll", requestTick, { passive: true });
-  window.addEventListener("resize", requestTick);
-  cards.forEach(function (card) {
-    card.addEventListener("mouseenter", requestTick);
-    card.addEventListener("mouseleave", requestTick);
-  });
-  desktopStack.addEventListener("change", requestTick);
-  updateScrollEffects();
+  window.addEventListener("scroll", requestUpdate, { passive: true });
+  window.addEventListener("resize", requestUpdate);
+  window.addEventListener("load", requestUpdate);
+  reduceMotion.addEventListener("change", requestUpdate);
+  update();
 
-  var reveals = document.querySelectorAll(".reveal");
-  if (reduceMotion || !("IntersectionObserver" in window)) {
-    reveals.forEach(function (el) {
-      el.classList.add("is-in");
+  // 鍵盤焦點回到已被蓋住的專案連結時，捲回該專案
+  var works = document.getElementById("works");
+  if (works) {
+    works.addEventListener("focusin", function (event) {
+      if (event.target.matches(":focus-visible") && works.getBoundingClientRect().top < 0) {
+        works.scrollIntoView();
+      }
     });
-  } else {
+  }
+
+  /* ---------- Heading reveal ---------- */
+
+  var masks = document.querySelectorAll(".mask");
+  if ("IntersectionObserver" in window) {
     var observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
@@ -95,13 +68,69 @@
           observer.unobserve(entry.target);
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
+      { rootMargin: "0px 0px -8% 0px" }
     );
-    reveals.forEach(function (el, index) {
-      el.style.transitionDelay = Math.min(index % 4, 3) * 70 + "ms";
-      observer.observe(el);
+    masks.forEach(function (mask) {
+      observer.observe(mask);
+    });
+  } else {
+    masks.forEach(function (mask) {
+      mask.classList.add("is-in");
     });
   }
+
+  /* ---------- Copy email (falls back to mailto) ---------- */
+
+  var toast = document.querySelector(".toast");
+  var toastTimer;
+
+  document.querySelectorAll("[data-copy-email]").forEach(function (link) {
+    var email = link.getAttribute("href").replace("mailto:", "");
+    if (!navigator.clipboard) return;
+    link.setAttribute("aria-label", "複製信箱 " + email);
+
+    link.addEventListener("click", function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+      event.preventDefault();
+      toast.textContent = ""; // 重複複製時也會再次播報
+      navigator.clipboard.writeText(email).then(
+        function () {
+          toast.textContent = "已複製 " + email;
+          toast.classList.add("is-visible");
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toast.classList.remove("is-visible");
+          }, 2400);
+        },
+        function () {
+          location.href = link.href;
+        }
+      );
+    });
+  });
+
+  /* ---------- Footer eyes ---------- */
+
+  var eyes = document.querySelectorAll(".eye");
+  window.addEventListener(
+    "pointermove",
+    function (event) {
+      if (reduceMotion.matches) return;
+      eyes.forEach(function (eye) {
+        var rect = eye.getBoundingClientRect();
+        if (rect.top > window.innerHeight) return;
+        var dx = event.clientX - (rect.left + rect.width / 2);
+        var dy = event.clientY - (rect.top + rect.height / 2);
+        var distance = Math.hypot(dx, dy) || 1;
+        var reach = Math.min(distance, rect.width * 0.22);
+        eye.style.setProperty("--look-x", ((dx / distance) * reach).toFixed(1) + "px");
+        eye.style.setProperty("--look-y", ((dy / distance) * reach).toFixed(1) + "px");
+      });
+    },
+    { passive: true }
+  );
+
+  /* ---------- Lightbox ---------- */
 
   var lightbox = document.querySelector(".lightbox");
   if (!lightbox) return;
@@ -110,26 +139,26 @@
   var closeButton = lightbox.querySelector(".lightbox-close");
   var lastFocus = null;
 
-  function openLightbox(img) {
-    lastFocus = document.activeElement;
+  function openLightbox(trigger) {
+    var img = trigger.querySelector("img");
+    lastFocus = trigger;
     lightboxImage.src = img.currentSrc || img.src;
-    lightboxImage.alt = img.alt || "";
+    lightboxImage.alt = img.alt;
     lightbox.hidden = false;
-    document.body.classList.add("is-lightbox-open");
+    document.documentElement.classList.add("is-lightbox-open");
     closeButton.focus();
   }
 
   function closeLightbox() {
     lightbox.hidden = true;
     lightboxImage.removeAttribute("src");
-    document.body.classList.remove("is-lightbox-open");
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    document.documentElement.classList.remove("is-lightbox-open");
+    lastFocus.focus();
   }
 
   document.querySelectorAll("[data-lightbox]").forEach(function (trigger) {
     trigger.addEventListener("click", function () {
-      var img = trigger.querySelector("img");
-      if (img) openLightbox(img);
+      openLightbox(trigger);
     });
   });
 
@@ -138,6 +167,8 @@
     if (event.target === lightbox) closeLightbox();
   });
   document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
+    if (lightbox.hidden) return;
+    if (event.key === "Escape") closeLightbox();
+    if (event.key === "Tab") event.preventDefault(); // 關閉鈕是唯一可聚焦的元素
   });
 })();
